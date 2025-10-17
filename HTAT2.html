@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống An Toàn</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #64748b;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --light-color: #f8fafc;
+            --dark-color: #1e293b;
+            --card-bg: #ffffff;
+            --sidebar-bg: #1e293b;
+            --border-color: #e2e8f0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: #334155;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--sidebar-bg);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+        
+        .sidebar-header {
+            padding: 0 1.5rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 1.5rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            font-size: 1.75rem;
+            color: #60a5fa;
+        }
+        
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.5rem;
+            color: #cbd5e1;
+            text-decoration: none;
+            border-radius: 0;
+            border-left: 3px solid transparent;
+            transition: all 0.2s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            border-left-color: #60a5fa;
+        }
+        
+        .nav-link i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .page-title h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 0.25rem;
+        }
+        
+        .page-title p {
+            color: var(--secondary-color);
+            margin-bottom: 0;
+        }
+        
+        .search-box {
+            position: relative;
+            width: 320px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.75rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: white;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 2px 10px rgba(37, 99, 235, 0.1);
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary-color);
+        }
+        
+        /* Stats Section */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stats-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stats-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+        
+        .stats-icon.procedure {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary-color);
+        }
+        
+        .stats-icon.regulation {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-color);
+        }
+        
+        .stats-icon.rule {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning-color);
+        }
+        
+        .stats-icon.internal {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger-color);
+        }
+        
+        .stats-number {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        
+        .stats-label {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+        }
+        
+        /* Document Section */
+        .document-container {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+        
+        .document-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .document-header h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        .document-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .document-list {
+            padding: 0;
+        }
+        
+        .document-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.2s;
+        }
+        
+        .document-item:hover {
+            background-color: #f8fafc;
+        }
+        
+        .document-item:last-child {
+            border-bottom: none;
+        }
+        
+        .document-info {
+            flex: 1;
+        }
+        
+        .document-info h5 {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .document-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--secondary-color);
+        }
+        
+        .document-actions .btn {
+            margin-left: 0.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            padding: 0.5rem 1rem;
+        }
+        
+        .badge {
+            font-size: 0.75rem;
+            padding: 0.35rem 0.65rem;
+            border-radius: 6px;
+        }
+        
+        .file-type-badge {
+            background-color: #2b5797;
+            color: white;
+        }
+        
+        .pdf-badge {
+            background-color: #dc3545;
+            color: white;
+        }
+        
+        .excel-badge {
+            background-color: #217346;
+            color: white;
+        }
+        
+        /* Form Section */
+        .form-container {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+        
+        .form-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-header h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        .form-header i {
+            color: var(--primary-color);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-label {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+        
+        .form-control, .form-select {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .form-text {
+            font-size: 0.8rem;
+            color: var(--secondary-color);
+            margin-top: 0.25rem;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+        
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(37, 99, 235, 0.2);
+        }
+        
+        .btn-outline-secondary {
+            border: 1px solid var(--border-color);
+            color: var(--secondary-color);
+        }
+        
+        .btn-outline-secondary:hover {
+            background: #f8fafc;
+            border-color: var(--secondary-color);
+        }
+        
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--secondary-color);
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #cbd5e1;
+        }
+        
+        /* Help Button */
+        .help-button {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+            z-index: 100;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .help-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.4);
+        }
+        
+        /* Modal */
+        .modal-content {
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .modal-body {
+            padding: 1.5rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .app-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 1rem;
+            }
+            
+            .sidebar-header {
+                padding: 0 0 1rem;
+            }
+            
+            .nav-links {
+                display: flex;
+                overflow-x: auto;
+                gap: 0.5rem;
+            }
+            
+            .nav-item {
+                margin-bottom: 0;
+            }
+            
+            .nav-link {
+                border-left: none;
+                border-bottom: 3px solid transparent;
+                padding: 0.5rem 1rem;
+                white-space: nowrap;
+            }
+            
+            .nav-link.active {
+                border-left-color: transparent;
+                border-bottom-color: #60a5fa;
+            }
+            
+            .main-content {
+                padding: 1.5rem;
+            }
+            
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .document-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .document-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>HỆ THỐNG AN TOÀN</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <div class="nav-item">
+                    <a href="#" class="nav-link active" data-tab="procedure">
+                        <i class="fas fa-list-check"></i>
+                        <span>Quy trình</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="#" class="nav-link" data-tab="regulation">
+                        <i class="fas fa-gavel"></i>
+                        <span>Quy định</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="#" class="nav-link" data-tab="rule">
+                        <i class="fas fa-scale-balanced"></i>
+                        <span>Quy chế</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="#" class="nav-link" data-tab="internal">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Nội quy</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <div class="page-title">
+                    <h1>Tài liệu hệ thống an toàn</h1>
+                    <p>Quản lý và chia sẻ tài liệu về an toàn lao động</p>
+                </div>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Tìm kiếm tài liệu...">
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="stats-container">
+                <div class="stats-card">
+                    <div class="stats-icon procedure">
+                        <i class="fas fa-list-check"></i>
+                    </div>
+                    <div class="stats-number" id="procedure-count">0</div>
+                    <div class="stats-label">Quy trình</div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-icon regulation">
+                        <i class="fas fa-gavel"></i>
+                    </div>
+                    <div class="stats-number" id="regulation-count">1</div>
+                    <div class="stats-label">Quy định</div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-icon rule">
+                        <i class="fas fa-scale-balanced"></i>
+                    </div>
+                    <div class="stats-number" id="rule-count">0</div>
+                    <div class="stats-label">Quy chế</div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-icon internal">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <div class="stats-number" id="internal-count">0</div>
+                    <div class="stats-label">Nội quy</div>
+                </div>
+            </div>
+
+            <!-- Document Section -->
+            <div class="document-container">
+                <div class="document-header">
+                    <h3 id="current-tab-title">Quy trình</h3>
+                    <div class="document-actions">
+                        <button class="btn btn-outline-secondary btn-sm" id="toggleHelp">
+                            <i class="fas fa-question-circle"></i> Hướng dẫn
+                        </button>
+                    </div>
+                </div>
+                <div class="document-list" id="document-list">
+                    <!-- Documents will be rendered here -->
+                </div>
+            </div>
+
+            <!-- Form Section -->
+            <div class="form-container">
+                <div class="form-header">
+                    <i class="fas fa-plus-circle"></i>
+                    <h4>Thêm tài liệu mới</h4>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="docType" class="form-label">Loại tài liệu</label>
+                        <select class="form-select" id="docType">
+                            <option value="procedure">Quy trình</option>
+                            <option value="regulation">Quy định</option>
+                            <option value="rule">Quy chế</option>
+                            <option value="internal">Nội quy</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="docTitle" class="form-label">Tiêu đề tài liệu</label>
+                        <input type="text" class="form-control" id="docTitle" placeholder="Nhập tiêu đề tài liệu">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="docVersion" class="form-label">Phiên bản</label>
+                        <input type="text" class="form-control" id="docVersion" placeholder="VD: 1.0">
+                    </div>
+                    <div class="form-group">
+                        <label for="fileType" class="form-label">Loại file</label>
+                        <select class="form-select" id="fileType">
+                            <option value="word">Word</option>
+                            <option value="pdf">PDF</option>
+                            <option value="excel">Excel</option>
+                            <option value="other">Khác</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="docUrl" class="form-label">URL tài liệu từ Google Drive/Docs</label>
+                    <input type="url" class="form-control" id="docUrl" placeholder="https://drive.google.com/... hoặc https://docs.google.com/...">
+                    <div class="form-text">Hệ thống tự động chuyển đổi link Google Docs/Drive thành link tải xuống.</div>
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-outline-secondary" id="clearFormBtn">
+                        <i class="fas fa-times"></i> Xóa form
+                    </button>
+                    <button class="btn btn-primary" id="addDocumentBtn">
+                        <i class="fas fa-plus"></i> Thêm tài liệu
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Button -->
+    <div class="help-button" id="helpButton">
+        <i class="fas fa-question"></i>
+    </div>
+
+    <!-- Help Modal -->
+    <div class="modal fade" id="helpModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-info-circle me-2"></i>Hướng dẫn sử dụng</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-4">
+                        <h6>Thêm tài liệu mới</h6>
+                        <ol>
+                            <li>Tải file lên Google Drive và chia sẻ công khai</li>
+                            <li>Sao chép link chia sẻ (dạng https://drive.google.com/... hoặc https://docs.google.com/...)</li>
+                            <li>Điền thông tin vào form và nhấn "Thêm tài liệu"</li>
+                            <li>Hệ thống tự động chuyển đổi link thành link tải xuống</li>
+                        </ol>
+                    </div>
+                    <div class="mb-4">
+                        <h6>Tìm kiếm tài liệu</h6>
+                        <p>Sử dụng thanh tìm kiếm ở góc trên bên phải để tìm kiếm tài liệu theo tiêu đề, phiên bản hoặc ngày cập nhật.</p>
+                    </div>
+                    <div>
+                        <h6>Quản lý tài liệu</h6>
+                        <p>Sử dụng các tab ở thanh bên trái để chuyển đổi giữa các loại tài liệu: Quy trình, Quy định, Quy chế, Nội quy.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // DỮ LIỆU MẪU - File Quy định 28 đã được tích hợp sẵn
+        const sampleDocuments = {
+            procedure: [
+                {
+                    title: "Quy trình xử lý sự cố an toàn",
+                    version: "2.1",
+                    date: "15/08/2023",
+                    viewUrl: "https://docs.google.com/document/d/1F5ghg-uR_atcxTSIhOint5NgBGIUHRS8/edit",
+                    downloadUrl: "https://docs.google.com/document/d/1F5ghg-uR_atcxTSIhOint5NgBGIUHRS8/export?format=doc",
+                    type: "word"
+                },
+                {
+                    title: "Quy trình kiểm tra định kỳ",
+                    version: "1.5",
+                    date: "10/07/2023",
+                    viewUrl: "https://drive.google.com/file/d/1ABC123def456GHI789/view",
+                    downloadUrl: "https://drive.google.com/uc?export=download&id=1ABC123def456GHI789",
+                    type: "pdf"
+                }
+            ],
+            regulation: [
+                {
+                    title: "Quy định 28 về an toàn lao động",
+                    version: "1.0",
+                    date: "20/11/2023",
+                    viewUrl: "https://docs.google.com/document/d/16VFSVVB5vRcjUhqTBqkV_t8LpnoKxfvu/edit",
+                    downloadUrl: "https://docs.google.com/document/d/16VFSVVB5vRcjUhqTBqkV_t8LpnoKxfvu/export?format=doc",
+                    type: "word"
+                },
+                {
+                    title: "Quy định về trang bị bảo hộ cá nhân",
+                    version: "3.0",
+                    date: "05/11/2023",
+                    viewUrl: "https://drive.google.com/file/d/2XYZ789abc123DEF456/view",
+                    downloadUrl: "https://drive.google.com/uc?export=download&id=2XYZ789abc123DEF456",
+                    type: "word"
+                }
+            ],
+            rule: [
+                {
+                    title: "Quy chế an toàn lao động",
+                    version: "4.0",
+                    date: "01/11/2023",
+                    viewUrl: "https://drive.google.com/file/d/3LMN456ghi789JKL012/view",
+                    downloadUrl: "https://drive.google.com/uc?export=download&id=3LMN456ghi789JKL012",
+                    type: "pdf"
+                }
+            ],
+            internal: [
+                {
+                    title: "Nội quy an toàn chung",
+                    version: "2.2",
+                    date: "15/10/2023",
+                    viewUrl: "https://drive.google.com/file/d/4OPQ789rst012UVW345/view",
+                    downloadUrl: "https://drive.google.com/uc?export=download&id=4OPQ789rst012UVW345",
+                    type: "word"
+                }
+            ]
+        };
+
+        // Hàm chuyển đổi URL Google Drive/Docs thành URL tải xuống
+        function convertToDownloadUrl(url) {
+            // Nếu là Google Docs
+            if (url.includes('docs.google.com/document/d/')) {
+                const match = url.match(/\/document\/d\/([a-zA-Z0-9_-]+)/);
+                if (match) {
+                    const fileId = match[1];
+                    return `https://docs.google.com/document/d/${fileId}/export?format=doc`;
+                }
+            }
+            // Nếu là Google Drive
+            else if (url.includes('drive.google.com/file/d/')) {
+                const match = url.match(/\/file\/d\/([a-zA-Z00-9_-]+)/);
+                if (match) {
+                    const fileId = match[1];
+                    return `https://drive.google.com/uc?export=download&id=${fileId}`;
+                }
+            }
+            // Nếu đã là link tải xuống thì giữ nguyên
+            return url;
+        }
+
+        // Hàm chuyển đổi URL Google Drive/Docs thành URL xem trước
+        function convertToViewUrl(url) {
+            // Nếu là Google Docs
+            if (url.includes('docs.google.com/document/d/')) {
+                const match = url.match(/\/document\/d\/([a-zA-Z0-9_-]+)/);
+                if (match) {
+                    const fileId = match[1];
+                    return `https://docs.google.com/document/d/${fileId}/edit`;
+                }
+            }
+            // Nếu là Google Drive
+            else if (url.includes('drive.google.com/file/d/')) {
+                const match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+                if (match) {
+                    const fileId = match[1];
+                    return `https://drive.google.com/file/d/${fileId}/view`;
+                }
+            }
+            // Nếu đã là link xem trước thì giữ nguyên
+            return url;
+        }
+
+        // Lấy dữ liệu từ localStorage hoặc dùng mẫu
+        let documents = JSON.parse(localStorage.getItem('safetyDocuments')) || {...sampleDocuments};
+
+        // Biến lưu trữ tab hiện tại
+        let currentTab = 'procedure';
+        let searchTerm = '';
+
+        // Cập nhật số lượng tài liệu
+        function updateDocumentCounts() {
+            document.getElementById('procedure-count').textContent = documents.procedure.length;
+            document.getElementById('regulation-count').textContent = documents.regulation.length;
+            document.getElementById('rule-count').textContent = documents.rule.length;
+            document.getElementById('internal-count').textContent = documents.internal.length;
+        }
+
+        // Lưu dữ liệu vào localStorage
+        function saveToLocalStorage() {
+            localStorage.setItem('safetyDocuments', JSON.stringify(documents));
+        }
+
+        // Hiển thị tài liệu
+        function renderDocuments() {
+            const container = document.getElementById('document-list');
+            const docs = documents[currentTab];
+            
+            // Lọc tài liệu nếu có từ khóa tìm kiếm
+            let filteredDocs = docs;
+            if (searchTerm) {
+                const term = searchTerm.toLowerCase();
+                filteredDocs = docs.filter(doc => 
+                    doc.title.toLowerCase().includes(term) ||
+                    doc.version.toLowerCase().includes(term) ||
+                    doc.date.includes(term)
+                );
+            }
+            
+            container.innerHTML = '';
+            
+            if (filteredDocs.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-folder-open"></i>
+                        <h4>${searchTerm ? 'Không tìm thấy kết quả phù hợp' : 'Chưa có tài liệu nào'}</h4>
+                        <p>${searchTerm ? 'Thử tìm kiếm với từ khóa khác' : 'Sử dụng form bên dưới để thêm tài liệu mới'}</p>
+                    </div>
+                `;
+            } else {
+                filteredDocs.forEach((doc, index) => {
+                    const docElement = document.createElement('div');
+                    docElement.className = 'document-item';
+                    
+                    // Xác định loại file và badge tương ứng
+                    let typeBadge = '';
+                    let fileExtension = 'doc';
+                    
+                    if (doc.type === 'word') {
+                        typeBadge = '<span class="badge file-type-badge me-2"><i class="fas fa-file-word me-1"></i> Word</span>';
+                        fileExtension = 'doc';
+                    } else if (doc.type === 'pdf') {
+                        typeBadge = '<span class="badge pdf-badge me-2"><i class="fas fa-file-pdf me-1"></i> PDF</span>';
+                        fileExtension = 'pdf';
+                    } else if (doc.type === 'excel') {
+                        typeBadge = '<span class="badge excel-badge me-2"><i class="fas fa-file-excel me-1"></i> Excel</span>';
+                        fileExtension = 'xlsx';
+                    } else {
+                        typeBadge = '<span class="badge bg-secondary me-2"><i class="fas fa-file me-1"></i> File</span>';
+                        fileExtension = 'file';
+                    }
+                    
+                    docElement.innerHTML = `
+                        <div class="document-info">
+                            <h5>${doc.title} ${typeBadge}</h5>
+                            <div class="document-meta">
+                                <span>Phiên bản ${doc.version}</span>
+                                <span>Cập nhật: ${doc.date}</span>
+                                <span class="badge bg-success">Hiệu lực</span>
+                            </div>
+                        </div>
+                        <div class="document-actions">
+                            <a href="${doc.viewUrl}" target="_blank" class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-eye me-1"></i> Xem trước
+                            </a>
+                            <a href="${doc.downloadUrl}" download="${doc.title.replace(/\s+/g, '_')}.${fileExtension}" class="btn btn-primary btn-sm">
+                                <i class="fas fa-download me-1"></i> Tải về
+                            </a>
+                            <button class="btn btn-outline-danger btn-sm remove-btn" data-type="${currentTab}" data-index="${index}">
+                                <i class="fas fa-trash me-1"></i> Xóa
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(docElement);
+                });
+            }
+            
+            // Gắn sự kiện xóa
+            document.querySelectorAll('.remove-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const type = this.getAttribute('data-type');
+                    const index = parseInt(this.getAttribute('data-index'));
+                    
+                    // Tìm index thực tế trong mảng gốc (không phải mảng đã lọc)
+                    const originalIndex = documents[type].findIndex(doc => 
+                        doc.title === documents[type][index].title &&
+                        doc.version === documents[type][index].version
+                    );
+                    
+                    if (originalIndex !== -1 && confirm(`Bạn có chắc muốn xóa "${documents[type][originalIndex].title}"?`)) {
+                        documents[type].splice(originalIndex, 1);
+                        saveToLocalStorage();
+                        updateDocumentCounts();
+                        renderDocuments();
+                    }
+                });
+            });
+        }
+
+        // Cập nhật tiêu đề tab
+        function updateTabTitle() {
+            const titles = {
+                'procedure': 'Quy trình',
+                'regulation': 'Quy định', 
+                'rule': 'Quy chế',
+                'internal': 'Nội quy'
+            };
+            document.getElementById('current-tab-title').textContent = titles[currentTab];
+        }
+
+        // Thêm tài liệu mới
+        document.getElementById('addDocumentBtn').addEventListener('click', function() {
+            const type = document.getElementById('docType').value;
+            const title = document.getElementById('docTitle').value;
+            const version = document.getElementById('docVersion').value;
+            const url = document.getElementById('docUrl').value;
+            const fileType = document.getElementById('fileType').value;
+
+            if (!title || !url) {
+                alert('Vui lòng nhập đầy đủ thông tin');
+                return;
+            }
+
+            // Kiểm tra URL hợp lệ
+            try {
+                new URL(url);
+            } catch (e) {
+                alert('URL không hợp lệ. Vui lòng kiểm tra lại.');
+                return;
+            }
+
+            // Chuyển đổi URL thành link xem trước và tải về
+            const viewUrl = convertToViewUrl(url);
+            const downloadUrl = convertToDownloadUrl(url);
+
+            const newDoc = {
+                title: title,
+                version: version || '1.0',
+                date: new Date().toLocaleDateString('vi-VN'),
+                viewUrl: viewUrl,
+                downloadUrl: downloadUrl,
+                type: fileType
+            };
+
+            documents[type].push(newDoc);
+            saveToLocalStorage();
+            updateDocumentCounts();
+            
+            // Nếu đang ở tab được thêm, cập nhật hiển thị
+            if (type === currentTab) {
+                renderDocuments();
+            }
+
+            // Reset form
+            document.getElementById('docTitle').value = '';
+            document.getElementById('docVersion').value = '';
+            document.getElementById('docUrl').value = '';
+
+            alert('Đã thêm tài liệu thành công!');
+        });
+
+        // Xóa form
+        document.getElementById('clearFormBtn').addEventListener('click', function() {
+            document.getElementById('docTitle').value = '';
+            document.getElementById('docVersion').value = '';
+            document.getElementById('docUrl').value = '';
+        });
+
+        // Xử lý chuyển tab
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Cập nhật trạng thái active
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Cập nhật tab hiện tại
+                currentTab = this.getAttribute('data-tab');
+                updateTabTitle();
+                renderDocuments();
+            });
+        });
+
+        // Xử lý tìm kiếm
+        document.getElementById('searchInput').addEventListener('input', function() {
+            searchTerm = this.value;
+            renderDocuments();
+        });
+
+        // Xử lý nút hướng dẫn
+        document.getElementById('toggleHelp').addEventListener('click', function() {
+            const modal = new bootstrap.Modal(document.getElementById('helpModal'));
+            modal.show();
+        });
+
+        // Xử lý nút help floating
+        document.getElementById('helpButton').addEventListener('click', function() {
+            const modal = new bootstrap.Modal(document.getElementById('helpModal'));
+            modal.show();
+        });
+
+        // Khởi tạo
+        updateDocumentCounts();
+        updateTabTitle();
+        renderDocuments();
+    </script>
+</body>
+</html>
